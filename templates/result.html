@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kết quả xếp container</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .valid {
+            color: green;
+            font-weight: bold;
+        }
+
+        .invalid {
+            color: red;
+            font-weight: bold;
+        }
+
+        .box {
+            border: 1px solid #999;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Kết quả xếp container</h2>
+
+<div class="box">
+    {% if message == "Kịch bản hợp lệ" %}
+        <p class="valid">{{ message }}</p>
+    {% else %}
+        <p class="invalid">{{ message }}</p>
+    {% endif %}
+</div>
+
+<h3>Bảng xếp container</h3>
+
+{{ tables[0] | safe }}
+
+<h3>Thông số ổn định tàu</h3>
+
+<table>
+    <tr>
+        <th>Tổng trọng lượng (Total Weight)</th>
+        <td>{{ stability.total_weight }}</td>
+    </tr>
+    <tr>
+        <th>KG</th>
+        <td>{{ stability.KG }}</td>
+    </tr>
+    <tr>
+        <th>KM</th>
+        <td>{{ stability.KM }}</td>
+    </tr>
+    <tr>
+        <th>GM</th>
+        <td>{{ stability.GM }}</td>
+    </tr>
+</table>
+
+<br>
+<a href="/">Quay lại Upload</a>
+
+</body>
+</html>
